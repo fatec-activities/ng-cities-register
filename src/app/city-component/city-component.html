@@ -1,0 +1,53 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-4">
+      <form [formGroup]="formGroupProduct" (ngSubmit)="registration()">
+
+        <div class="mb-2">
+          <label for="cityName" class="form-label">Name</label>
+          <input id="cityName" formControlName="name" type="text" class="form-control">
+        </div>
+
+        <div class="mb-2">
+          <label for="cityArea" class="form-label">Area</label>
+          <input id="cityArea" formControlName="area" type="text" class="form-control">
+        </div>
+
+        <div class="mb-2">
+          <label for="cityPopulation" class="form-label">Population</label>
+          <input id="cityPopulation" formControlName="population" type="text" class="form-control">
+        </div>
+
+        <div class="mb-2">
+          <label for="cityDensity" class="form-label">Density</label>
+          <input id="cityDensity" formControlName="density" type="text" class="form-control">
+        </div>
+
+        <div class="mb-3">
+          <label for="cityIdh" class="form-label">IDH</label>
+          <input id="cityIdh" formControlName="idh" type="text" class="form-control">
+        </div>
+
+        <button class="btn btn-primary w-100" type="submit">Save</button>
+
+      </form>
+    </div>
+
+    <div class="col-md-8">
+      <h4 class="mb-3">Cities ({{cities.length}})</h4>
+      <div class="row">
+        <div class="col-md-6 mb-3" *ngFor="let c of cities">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">{{c.name}}</h5>
+              <p class="mb-1"><strong>Area:</strong> {{c.area}}</p>
+              <p class="mb-1"><strong>Population:</strong> {{c.population}}</p>
+              <p class="mb-1"><strong>Density:</strong> {{c.density}}</p>
+              <p class="mb-0"><strong>IDH:</strong> {{c.idh}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
